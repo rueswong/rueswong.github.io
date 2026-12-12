@@ -49,7 +49,6 @@ summary { cursor: pointer; }
 .masthead { position: relative; background: #16333f; }
 .frame { position: relative; }
 .frame img { width: 100%; height: clamp(260px,26vw,340px); object-fit: cover; object-position: 50% 54%; }
-.masthead.home .frame img { height: clamp(158px, 14vw, 186px); }
 .masthead.home .frame::after {
   content: "";
   position: absolute;
@@ -62,35 +61,52 @@ summary { cursor: pointer; }
   z-index: 1;
   left: max(var(--gutter), calc((100% - 1160px) / 2));
   right: var(--gutter);
-  bottom: clamp(16px, 1.6vw, 24px);
+  bottom: clamp(22px, 4vw, 54px);
   color: #fff;
-  font: 550 clamp(1rem, 4.9vw, 1.8rem)/1.2 var(--heading);
+  font: 550 clamp(1rem, 5.25vw, 2.75rem)/1.2 var(--heading);
   letter-spacing: -.025em;
   text-shadow: 0 1px 5px rgba(10,24,26,.85);
 }
 .masthead.inner .frame::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent,rgba(14,32,42,.44)); }
-body:has(.updates-page) { min-height: 100svh; display: flex; flex-direction: column; }
-body:has(.updates-page) header { margin-bottom: 0; background: var(--ocean); flex-shrink: 0; }
 .updates-page {
+  --photo-height: clamp(215px, 30vh, 280px);
+  --photo-height: clamp(215px, 30svh, 280px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(9rem, 15vw, 12rem);
-  gap: 30px clamp(32px, 6vw, 84px);
-  align-items: start;
-  width: min(calc(100% - 2 * var(--gutter)), 1030px);
-  margin-inline: auto;
-  padding-block: var(--section);
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
 }
-.updates-page h1 { grid-area: 1 / 1; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
-.updates-panel { grid-area: 2 / 1; min-width: 0; }
-.updates-panel h2 { font-size: 1.45rem; }
 .updates-photo {
-  grid-area: 1 / 2 / span 2;
+  grid-area: 1 / 1;
+  align-self: start;
   position: sticky;
-  top: 1.5rem;
-  width: 100%;
-  height: auto;
+  top: 0;
+  display: block;
+  height: var(--photo-height);
 }
-.updates-page + footer { margin-top: auto; }
+.updates-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+}
+.updates-story {
+  grid-area: 1 / 1;
+  position: relative;
+  margin-top: var(--photo-height);
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--paper);
+}
+.updates-panel {
+  position: relative;
+  margin: -1.25rem auto 0;
+  width: min(calc(100% - 2 * var(--gutter)), 1080px);
+  padding: clamp(22px, 3vw, 44px) var(--gutter) var(--section);
+  background: var(--paper);
+}
+.updates-panel h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
+.updates-panel h2 { margin-top: 1.5rem; font-size: 1.45rem; }
+.updates-panel .record p { max-width: 65ch; }
 @media (prefers-reduced-motion: reduce) {
   .updates-photo { position: static; }
 }
@@ -156,11 +172,9 @@ footer { background: var(--ocean); color: #e4eceb; }
   .mobile-menu nav a { padding: 12px 8px; }
   .mobile-menu .cv-link { border: 0; border-top: 1px solid var(--rule); }
   .frame img { height: 208px; }
-  .masthead.home .frame img { height: 130px; }
-  .updates-page { grid-template-columns: minmax(0,1fr) clamp(64px,17vw,88px); gap: 22px 14px; }
-  .updates-page h1 { align-self: center; }
-  .updates-panel { grid-column: 1 / -1; }
-  .updates-photo { grid-row: 1; position: static; aspect-ratio: 1; object-fit: cover; }
+  .updates-page { --photo-height: clamp(145px, 24vh, 200px); --photo-height: clamp(145px, 24svh, 200px); }
+  .updates-photo img { object-position: center 40%; }
+  .updates-panel { margin-top: -.75rem; padding-inline: 14px; }
   .masthead h1 { bottom: 16px; }
   .masthead figcaption { text-align: left; }
   .profile-inner { max-width: 650px; grid-template-columns: clamp(64px,17vw,80px) 1fr; gap: 6px 14px; }
@@ -184,7 +198,7 @@ footer { background: var(--ocean); color: #e4eceb; }
   .home-slogan { position: static; color: black; text-shadow: none; }
   .updates-photo { display: none; }
   .updates-page { display: block; width: 100%; }
-  .updates-panel { margin-top: 1.5rem; }
+  .updates-story, .updates-panel { width: 100%; min-height: 0; padding: 0; margin: 0; }
   header, footer, .skip-link, .masthead figcaption { display: none; }
   .masthead .frame { padding: 20px; }
   .masthead .frame img, .masthead.inner .frame::after { display: none; }
