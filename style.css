@@ -82,12 +82,39 @@ summary { cursor: pointer; }
   top: 0;
   display: block;
   height: var(--photo-height);
+  overflow: hidden;
+  background: linear-gradient(rgba(29, 50, 48, .77), rgba(29, 50, 48, .83)),
+              #34453f url("yueru-wang-courtyard.webp") center 8% / max(100%, calc(var(--photo-height) * 3.6)) auto no-repeat;
+}
+.updates-photo::before,
+.updates-photo::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: min(51%, calc(var(--photo-height) * 1.9));
+  background: url("yueru-wang-courtyard.webp") no-repeat;
+  background-size: 500% calc(var(--photo-height) * 1.36);
+  filter: blur(5px);
+}
+.updates-photo::before {
+  right: 50%;
+  background-position: left 68%;
+  mask-image: linear-gradient(to right, transparent, black 86%);
+}
+.updates-photo::after {
+  left: 50%;
+  background-position: right 68%;
+  mask-image: linear-gradient(to left, transparent, black 86%);
 }
 .updates-photo img {
-  width: 100%;
+  z-index: 1;
+  position: relative;
+  width: calc(var(--photo-height) * 1.02);
   height: 100%;
+  margin-inline: auto;
   object-fit: cover;
-  object-position: center 43%;
+  object-position: center 68%;
+  mask-image: linear-gradient(to right, transparent, black 24%, black 76%, transparent);
 }
 .updates-story {
   grid-area: 1 / 1;
@@ -173,7 +200,6 @@ footer { background: var(--ocean); color: #e4eceb; }
   .mobile-menu .cv-link { border: 0; border-top: 1px solid var(--rule); }
   .frame img { height: 208px; }
   .updates-page { --photo-height: clamp(115px, 17vh, 145px); --photo-height: clamp(115px, 17svh, 145px); }
-  .updates-photo img { object-position: center 40%; }
   .updates-panel { margin-top: -.75rem; padding-inline: 14px; }
   .masthead h1 { bottom: 16px; }
   .masthead figcaption { text-align: left; }
