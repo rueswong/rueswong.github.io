@@ -50,6 +50,9 @@ summary { cursor: pointer; }
 .frame { position: relative; }
 .frame img { width: 100%; height: clamp(260px,26vw,340px); object-fit: cover; object-position: 50% 54%; }
 .masthead.inner .frame::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent,rgba(14,32,42,.44)); }
+.updates-banner picture { display: block; }
+.updates-banner .frame img { height: clamp(320px, 32vw, 490px); object-position: center 30%; }
+.masthead.updates-banner .frame::after { inset: 50% 0 0; background: linear-gradient(transparent, rgba(8,26,30,.72)); }
 .masthead h1 { position: absolute; z-index: 1; inset: auto var(--gutter) 20px auto; color: white; font-size: clamp(1.875rem,4vw,3.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-shadow: 0 1px 5px #102734,0 2px 15px #102734; }
 .masthead figcaption { padding: 5px var(--gutter); color: #d2dcde; text-align: right; font-size: .72rem; line-height: 1.45; }
 .profile { color: white; background: #33433b url("study-background.webp") center 48% / cover; }
@@ -69,29 +72,15 @@ summary { cursor: pointer; }
 .split + .split { border-top: 1px solid var(--rule); }
 .about-intro { align-items: center; }
 .about-photo { width: min(100%, 265px); height: auto; }
-.update-photo { width: min(100%, 240px); height: auto; margin-top: 18px; }
 .copy { min-width: 0; font-size: clamp(1rem,1.3vw,1.125rem); }
 .copy > * + * { margin-top: 16px; }
 .rule-list { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 14px; }
 dt { font-weight: 650; }
 dd { color: #425961; }
-.featured {
-  color: white;
-  background-color: #192e33;
-  background-image: linear-gradient(90deg, transparent 36%, rgba(13,32,35,.08) 45%, rgba(13,32,35,.86) 63%, rgba(13,32,35,.95)), url("yueru-courtyard-background.webp");
-  background-position: center, center 36%;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-.featured .split {
-  width: min(100%, 1340px);
-  min-height: clamp(26rem, 36vw, 34rem);
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 18px 28px;
-  align-content: center;
-}
-.featured .split > * { grid-column: 2; }
+.featured { color: white; background: linear-gradient(90deg,rgba(18,38,43,.62),rgba(18,38,43,.25)), url("inner.webp") center 62% / cover; }
+.featured .citation { padding: 20px 24px; background: rgba(0,0,0,.71); }
 .featured .citation p + p { margin-top: 8px; }
+.featured .button { background: rgba(12,36,46,.88); }
 .reading { min-height: 295px; }
 .reading > h2 { margin-bottom: 22px; }
 .reading > p { max-width: 68ch; }
@@ -126,6 +115,7 @@ footer { background: var(--ocean); color: #e4eceb; }
   .mobile-menu nav a { padding: 12px 8px; }
   .mobile-menu .cv-link { border: 0; border-top: 1px solid var(--rule); }
   .frame img { height: 208px; }
+  .updates-banner .frame img { height: clamp(288px, 70vw, 380px); object-position: center 40%; }
   .masthead h1 { bottom: 16px; }
   .masthead figcaption { text-align: left; }
   .profile { padding: var(--gutter); }
@@ -140,15 +130,6 @@ footer { background: var(--ocean); color: #e4eceb; }
   .about-intro .copy { grid-row: 1; }
   .about-photo { width: min(100%,245px); }
   .split { grid-template-columns: 1fr; gap: 20px; }
-  .featured { background-image: none; }
-  .featured::before {
-    content: "";
-    display: block;
-    height: clamp(15rem, 62vw, 22rem);
-    background: url("yueru-wang-courtyard.webp") center 38% / cover no-repeat;
-  }
-  .featured .split { min-height: 0; grid-template-columns: 1fr; }
-  .featured .split > * { grid-column: 1; }
   .portfolio-grid { grid-template-columns: 1fr; gap: 20px; }
   .record { grid-template-columns: 1fr; gap: 6px; }
   .credit { grid-template-columns: 1fr; gap: 10px; }
