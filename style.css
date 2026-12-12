@@ -50,9 +50,27 @@ summary { cursor: pointer; }
 .frame { position: relative; }
 .frame img { width: 100%; height: clamp(260px,26vw,340px); object-fit: cover; object-position: 50% 54%; }
 .masthead.inner .frame::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent,rgba(14,32,42,.44)); }
-.updates-banner picture { display: block; }
-.updates-banner .frame img { height: clamp(320px, 32vw, 490px); object-position: center 30%; }
-.masthead.updates-banner .frame::after { inset: 50% 0 0; background: linear-gradient(transparent, rgba(8,26,30,.72)); }
+.updates-page { position: relative; isolation: isolate; }
+.updates-backdrop { position: fixed; inset: 0; z-index: -1; display: block; background: #233538; }
+.updates-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.updates-story {
+  width: min(100%, 1340px);
+  margin-inline: auto;
+  padding: 78vh var(--gutter) 38vh;
+  padding-block: 78svh 38svh;
+}
+.updates-panel {
+  width: min(100%, 41rem);
+  margin-inline-start: auto;
+  padding: clamp(24px, 3.5vw, 52px);
+  background: var(--paper);
+}
+.updates-panel h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -.04em; }
+.updates-panel h2 { margin-top: 1.75rem; font-size: 1.35rem; }
+.updates-page + footer { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .updates-backdrop { position: absolute; height: 100vh; height: 100svh; }
+}
 .masthead h1 { position: absolute; z-index: 1; inset: auto var(--gutter) 20px auto; color: white; font-size: clamp(1.875rem,4vw,3.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-shadow: 0 1px 5px #102734,0 2px 15px #102734; }
 .masthead figcaption { padding: 5px var(--gutter); color: #d2dcde; text-align: right; font-size: .72rem; line-height: 1.45; }
 .profile { color: white; background: #33433b url("study-background.webp") center 48% / cover; }
@@ -115,7 +133,6 @@ footer { background: var(--ocean); color: #e4eceb; }
   .mobile-menu nav a { padding: 12px 8px; }
   .mobile-menu .cv-link { border: 0; border-top: 1px solid var(--rule); }
   .frame img { height: 208px; }
-  .updates-banner .frame img { height: clamp(288px, 70vw, 380px); object-position: center 40%; }
   .masthead h1 { bottom: 16px; }
   .masthead figcaption { text-align: left; }
   .profile { padding: var(--gutter); }
@@ -136,6 +153,8 @@ footer { background: var(--ocean); color: #e4eceb; }
   .footer-inner { grid-template-columns: 1fr; gap: 16px; }
 }
 @media print {
+  .updates-backdrop { display: none; }
+  .updates-story, .updates-panel { width: 100%; padding: 0; }
   header, footer, .skip-link, .masthead figcaption { display: none; }
   .masthead .frame { padding: 20px; }
   .masthead .frame img, .masthead.inner .frame::after { display: none; }
