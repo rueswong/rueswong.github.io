@@ -83,38 +83,15 @@ summary { cursor: pointer; }
   display: block;
   height: var(--photo-height);
   overflow: hidden;
-  background: linear-gradient(rgba(29, 50, 48, .77), rgba(29, 50, 48, .83)),
-              #34453f url("yueru-wang-courtyard.webp") center 8% / max(100%, calc(var(--photo-height) * 3.6)) auto no-repeat;
-}
-.updates-photo::before,
-.updates-photo::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  width: min(51%, calc(var(--photo-height) * 1.9));
-  background: url("yueru-wang-courtyard.webp") no-repeat;
-  background-size: 500% calc(var(--photo-height) * 1.36);
-  filter: blur(5px);
+  background-color: #34453f;
 }
 .updates-photo::before {
-  right: 50%;
-  background-position: left 68%;
-  mask-image: linear-gradient(to right, transparent, black 86%);
-}
-.updates-photo::after {
-  left: 50%;
-  background-position: right 68%;
-  mask-image: linear-gradient(to left, transparent, black 86%);
-}
-.updates-photo img {
-  z-index: 1;
-  position: relative;
-  width: calc(var(--photo-height) * 1.02);
-  height: 100%;
-  margin-inline: auto;
-  object-fit: cover;
-  object-position: center 68%;
-  mask-image: linear-gradient(to right, transparent, black 24%, black 76%, transparent);
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: linear-gradient(rgba(29, 50, 48, .77), rgba(29, 50, 48, .83)),
+              url("courtyard-trees-and-roof.webp") center 8% / cover no-repeat;
+  filter: blur(3px);
 }
 .updates-story {
   grid-area: 1 / 1;
@@ -137,7 +114,7 @@ summary { cursor: pointer; }
 .updates-panel .update-location { display: block; margin-top: 2px; font-size: .9rem; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
 .updates-panel .visit-photo { width: min(100%, 320px); height: auto; margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) {
-  .updates-photo { position: static; }
+  .updates-photo { position: relative; }
 }
 .masthead h1 { position: absolute; z-index: 1; inset: auto var(--gutter) 20px auto; color: white; font-size: clamp(1.875rem,4vw,3.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-shadow: 0 1px 5px #102734,0 2px 15px #102734; }
 .masthead figcaption { padding: 5px var(--gutter); color: #d2dcde; text-align: right; font-size: .72rem; line-height: 1.45; }
