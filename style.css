@@ -134,6 +134,7 @@ summary { cursor: pointer; }
 .updates-panel h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
 .updates-panel h2 { margin-top: 1.5rem; font-size: 1.45rem; }
 .updates-panel .record p { max-width: 65ch; }
+.updates-panel .visit-photo { width: min(100%, 320px); height: auto; margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .updates-photo { position: static; }
 }
